@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme {
+  --color-charcoal: #17191C;
+  --color-charcoal-light: #22252A;
+  --color-concrete: #74777B;
+  --color-concrete-light: #E6E6E0;
+  --color-offwhite: #F5F5F2;
+  --color-orange: #F47721;
+  --color-orange-hover: #DC6412;
+
+  --font-heading: "Montserrat", "Space Grotesk", system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Montserrat", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    background-color: #F5F5F2;
+    color: #17191C;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-heading {
+    font-family: var(--font-heading);
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Subtle architectural grid overlay utility */
+.arch-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.arch-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(23, 25, 28, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 25, 28, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Subtle hero video/image Ken Burns zoom */
+@keyframes hero-subtle-zoom {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.07);
+  }
+}
+
+.animate-hero-zoom {
+  animation: hero-subtle-zoom 18s ease-out forwards;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-hero-zoom {
+    animation: none;
+  }
+}
