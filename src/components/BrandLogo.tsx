@@ -16,7 +16,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
   return (
     <div className="inline-flex items-center gap-3 select-none">
       {/* Brand Logo Image */}
-      <div className="relative flex h-9 w-9 shrink-0 items-center justify-center">
+      <div className="relative flex h-10 w-10 shrink-0 items-center justify-center bg-white p-1">
         <img
           src="/images/image.png"
           alt="Build Bro Co. logo"

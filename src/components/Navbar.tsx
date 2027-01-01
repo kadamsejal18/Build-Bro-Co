@@ -17,8 +17,6 @@ export const Navbar: React.FC = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
 
-  const isHomePage = location.pathname === '/';
-
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 36);
@@ -32,20 +30,16 @@ export const Navbar: React.FC = () => {
     setMobileOpen(false);
   }, [location.pathname]);
 
-  const useTransparent = isHomePage && !scrolled && !mobileOpen;
-
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        useTransparent
-          ? 'bg-transparent border-b border-white/10'
-          : 'bg-[#17191C]/98 backdrop-blur-md border-b border-white/10 shadow-lg shadow-black/20'
+      className={`fixed top-0 left-0 right-0 z-50 bg-white border-b border-[#17191C]/10 transition-shadow duration-300 ${
+        scrolled ? 'shadow-md shadow-black/10' : 'shadow-sm shadow-black/5'
       }`}
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <div className="flex h-20 items-center justify-between gap-6">
           <Link to="/" aria-label="BUILD BRO CO. Home" className="shrink-0">
-            <BrandLogo variant="light" />
+            <BrandLogo variant="dark" />
           </Link>
 
           {/* Desktop Navigation */}
@@ -56,7 +50,7 @@ export const Navbar: React.FC = () => {
                 to={item.to}
                 className={({ isActive }) =>
                   `group relative py-2 text-xs font-heading font-bold uppercase tracking-[0.14em] transition-colors ${
-                    isActive ? 'text-[#F47721]' : 'text-white/85 hover:text-white'
+                    isActive ? 'text-[#F47721]' : 'text-[#17191C]/80 hover:text-[#17191C]'
                   }`
                 }
               >
@@ -86,7 +80,7 @@ export const Navbar: React.FC = () => {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex lg:hidden items-center justify-center border border-white/20 p-2.5 text-white hover:border-[#F47721] hover:text-[#F47721] transition-colors"
+            className="inline-flex lg:hidden items-center justify-center border border-[#17191C]/20 p-2.5 text-[#17191C] hover:border-[#F47721] hover:text-[#F47721] transition-colors"
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileOpen}
           >
@@ -97,15 +91,15 @@ export const Navbar: React.FC = () => {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden bg-[#17191C] border-t border-white/10 px-5 sm:px-8 pb-8 pt-4">
-          <nav className="flex flex-col divide-y divide-white/10" aria-label="Mobile Navigation">
+        <div className="lg:hidden bg-white border-t border-[#17191C]/10 px-5 sm:px-8 pb-8 pt-4 shadow-lg shadow-black/10">
+          <nav className="flex flex-col divide-y divide-[#17191C]/10" aria-label="Mobile Navigation">
             {NAV_ITEMS.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
                 className={({ isActive }) =>
                   `py-4 text-sm font-heading font-bold uppercase tracking-[0.14em] transition-colors ${
-                    isActive ? 'text-[#F47721]' : 'text-white/90 hover:text-[#F47721]'
+                    isActive ? 'text-[#F47721]' : 'text-[#17191C]/90 hover:text-[#F47721]'
                   }`
                 }
               >
