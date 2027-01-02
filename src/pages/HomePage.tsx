@@ -3,18 +3,13 @@ import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   ArrowUpRight,
-  Building2,
   Check,
-  Clock,
-  Compass,
-  FileCheck2,
-  Layers,
   MapPin,
-  ShieldCheck,
 } from 'lucide-react';
 import { SectionHeader } from '../components/SectionHeader';
 import { QuoteSection } from '../components/QuoteSection';
 import { ConstructionStorytelling } from '../components/ConstructionStorytelling';
+import { WhyBuildWithUsSection } from '../components/WhyBuildWithUsSection';
 import { gsap, EASE, prefersReducedMotion, animateStatCounter } from '../utils/animations';
 import {
   COMPANY_METRICS,
@@ -26,22 +21,13 @@ import {
   ProjectCategory,
   SERVICES,
   TESTIMONIALS,
-  WHY_CHOOSE_ITEMS,
 } from '../data/siteData';
-
-const WHY_ICONS: Record<string, React.ReactNode> = {
-  compass: <Compass className="h-6 w-6 stroke-[1.5]" />,
-  layers: <Layers className="h-6 w-6 stroke-[1.5]" />,
-  fileCheck: <FileCheck2 className="h-6 w-6 stroke-[1.5]" />,
-  clock: <Clock className="h-6 w-6 stroke-[1.5]" />,
-  shield: <ShieldCheck className="h-6 w-6 stroke-[1.5]" />,
-  building: <Building2 className="h-6 w-6 stroke-[1.5]" />,
-};
 
 export const HomePage: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState<'All Projects' | ProjectCategory>(
     'All Projects'
   );
+  const [hoveredServiceId, setHoveredServiceId] = useState<string | null>(null);
   const [videoReady, setVideoReady] = useState(false);
   const [videoError, setVideoError] = useState(false);
   const [heroActive, setHeroActive] = useState(false);
@@ -158,9 +144,8 @@ export const HomePage: React.FC = () => {
           <img
             src="/images/hero-construction.jpg"
             alt="Large modern high-rise construction project and tower crane"
-            className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-700 ${
-              videoReady && !videoError && !reduceMotion ? 'opacity-0' : 'opacity-100 animate-hero-zoom'
-            }`}
+            className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-700 ${videoReady && !videoError && !reduceMotion ? 'opacity-0' : 'opacity-100 animate-hero-zoom'
+              }`}
           />
           {!reduceMotion && !videoError && (
             <video
@@ -174,9 +159,8 @@ export const HomePage: React.FC = () => {
               aria-hidden="true"
               onCanPlay={() => setVideoReady(true)}
               onError={() => setVideoError(true)}
-              className={`h-full w-full object-cover object-center transition-opacity duration-700 ${
-                videoReady ? 'opacity-100' : 'opacity-0'
-              }`}
+              className={`h-full w-full object-cover object-center transition-opacity duration-700 ${videoReady ? 'opacity-100' : 'opacity-0'
+                }`}
             />
           )}
 
@@ -186,22 +170,19 @@ export const HomePage: React.FC = () => {
 
           {/* Upper mood scrim — fades smoothly on hover to reveal radial clear spotlight */}
           <div
-            className={`absolute inset-0 bg-gradient-to-r from-[#141937]/72 via-[#141937]/62 to-[#141937]/42 transition-opacity duration-500 ease-out pointer-events-none ${
-              heroActive ? 'opacity-0' : 'opacity-100'
-            }`}
+            className={`absolute inset-0 bg-gradient-to-r from-[#141937]/72 via-[#141937]/62 to-[#141937]/42 transition-opacity duration-500 ease-out pointer-events-none ${heroActive ? 'opacity-0' : 'opacity-100'
+              }`}
           />
           <div
-            className={`hero-cursor-fx hero-spotlight-mask absolute inset-0 bg-gradient-to-r from-[#141937]/72 via-[#141937]/62 to-[#141937]/42 transition-opacity duration-500 ease-out pointer-events-none ${
-              heroActive ? 'opacity-100' : 'opacity-0'
-            }`}
+            className={`hero-cursor-fx hero-spotlight-mask absolute inset-0 bg-gradient-to-r from-[#141937]/72 via-[#141937]/62 to-[#141937]/42 transition-opacity duration-500 ease-out pointer-events-none ${heroActive ? 'opacity-100' : 'opacity-0'
+              }`}
           />
 
           {/* Ambient cursor glow halo */}
           <div
             aria-hidden="true"
-            className={`hero-cursor-fx pointer-events-none absolute inset-0 transition-opacity duration-500 ease-out ${
-              heroActive ? 'opacity-100' : 'opacity-0'
-            }`}
+            className={`hero-cursor-fx pointer-events-none absolute inset-0 transition-opacity duration-500 ease-out ${heroActive ? 'opacity-100' : 'opacity-0'
+              }`}
             style={{
               background:
                 'radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), rgba(236, 93, 100, 0.14), rgba(255, 255, 255, 0.06) 45%, transparent 75%)',
@@ -355,76 +336,80 @@ export const HomePage: React.FC = () => {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-white/12 border border-white/12">
-            {SERVICES.map((service) => (
-              <Link
-                key={service.id}
-                to={`/services#${service.slug}`}
-                className="group relative flex min-h-[340px] flex-col justify-end overflow-hidden bg-[#141937] p-7"
-              >
-                <img
-                  src={service.image}
-                  alt={service.title}
-                  className="absolute inset-0 h-full w-full object-cover opacity-40 transition-transform duration-500 group-hover:scale-105 group-hover:opacity-50"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#141937] via-[#141937]/80 to-[#141937]/25" />
-                <div className="absolute top-0 left-0 h-[3px] w-0 bg-[#C8232C] transition-all duration-300 group-hover:w-full" />
+          <div
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-white/12 border border-white/12"
+            onMouseLeave={() => setHoveredServiceId(null)}
+          >
+            {SERVICES.map((service) => {
+              const isHovered = hoveredServiceId === service.id;
+              const isDimmed = hoveredServiceId !== null && !isHovered;
 
-                <div className="relative z-10 space-y-3">
-                  <span className="font-display text-xs font-bold tracking-[0.2em] text-[#EC5D64]">
-                    {service.number}
-                  </span>
-                  <h3 className="font-heading text-lg font-extrabold uppercase tracking-[0.02em] leading-snug text-white">
-                    {service.title}
-                  </h3>
-                  <p className="text-sm leading-relaxed text-white/75">
-                    {service.shortDescription}
-                  </p>
-                  <div className="pt-2 inline-flex items-center gap-2 font-heading text-[11px] font-bold uppercase tracking-[0.16em] text-white/90 transition-colors group-hover:text-[#EC5D64]">
-                    <span>Explore Service</span>
-                    <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+              return (
+                <Link
+                  key={service.id}
+                  to={`/services#${service.slug}`}
+                  onMouseEnter={() => setHoveredServiceId(service.id)}
+                  onFocus={() => setHoveredServiceId(service.id)}
+                  onBlur={() => setHoveredServiceId(null)}
+                  className={`group relative flex min-h-[340px] flex-col justify-end overflow-hidden p-7 transition-all duration-300 ease-out ${isHovered
+                    ? 'z-20 bg-[#1B2246] ring-1 ring-[#C8232C] shadow-2xl shadow-black/50'
+                    : 'bg-[#141937]'
+                    } ${isDimmed ? 'opacity-60' : 'opacity-100'}`}
+                >
+                  <img
+                    src={service.image}
+                    alt={service.title}
+                    className={`absolute inset-0 h-full w-full object-cover transition-all duration-500 ${isHovered ? 'scale-105 opacity-60' : 'opacity-40'
+                      }`}
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#141937] via-[#141937]/80 to-[#141937]/25" />
+                  <div
+                    className={`absolute top-0 left-0 h-[3px] bg-[#C8232C] transition-all duration-300 ${isHovered ? 'w-full' : 'w-0'
+                      }`}
+                  />
+
+                  <div className="relative z-10 space-y-3">
+                    <span className="font-display text-xs font-bold tracking-[0.2em] text-[#EC5D64]">
+                      {service.number}
+                    </span>
+                    <h3 className="font-heading text-lg font-extrabold uppercase tracking-[0.02em] leading-snug text-white">
+                      {service.title}
+                    </h3>
+                    <p className="text-sm leading-relaxed text-white/75">
+                      {service.shortDescription}
+                    </p>
+
+                    {/* Drawer-open deliverables reveal on hover */}
+                    <div
+                      className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${isHovered ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                        }`}
+                    >
+                      <div className="overflow-hidden">
+                        <ul className="space-y-1.5 border-t border-white/15 pt-3 text-xs text-white/85">
+                          {service.deliverables.slice(0, 3).map((item) => (
+                            <li key={item} className="flex items-start gap-2">
+                              <Check className="h-3.5 w-3.5 shrink-0 text-[#EC5D64] mt-0.5" />
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+
+                    <div className="pt-2 inline-flex items-center gap-2 font-heading text-[11px] font-bold uppercase tracking-[0.16em] text-white/90 transition-colors group-hover:text-[#EC5D64]">
+                      <span>Explore Service</span>
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                    </div>
                   </div>
-                </div>
-              </Link>
-            ))}
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>
 
       {/* SECTION 5 — WHY CHOOSE BUILD BRO CO. */}
-      <section className="bg-[#E8ECF4] py-20 lg:py-28">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <div className="mb-14">
-            <SectionHeader
-              eyebrow="OUR ADVANTAGE"
-              heading="WHY BUILD WITH US?"
-              supportingText="Every structure demands disciplined planning, verified materials, and accountable site supervision."
-            />
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {WHY_CHOOSE_ITEMS.map((item, idx) => (
-              <div
-                key={item.title}
-                className="group bg-[#F4F6FA] border border-[#141937]/12 p-8 transition-colors hover:border-[#C8232C]"
-              >
-                <div className="flex items-center justify-between mb-6">
-                  <div className="flex h-12 w-12 items-center justify-center border border-[#141937]/15 bg-white text-[#141937] transition-colors group-hover:border-[#C8232C] group-hover:text-[#C8232C]">
-                    {WHY_ICONS[item.icon]}
-                  </div>
-                  <span className="font-display text-xs font-bold tracking-[0.18em] text-[#626B80]">
-                    0{idx + 1}
-                  </span>
-                </div>
-                <h3 className="font-heading text-base font-extrabold uppercase tracking-[0.04em] text-[#141937]">
-                  {item.title}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-[#4A5164]">{item.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+          <WhyBuildWithUsSection />
 
       {/* SECTION 6 — FEATURED PROJECTS */}
       <section className="bg-white py-20 lg:py-28">
@@ -459,11 +444,10 @@ export const HomePage: React.FC = () => {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setActiveCategory(category)}
-                  className={`px-4 py-2 text-xs font-heading font-bold uppercase tracking-[0.14em] transition-colors cursor-pointer ${
-                    active
-                      ? 'bg-[#C8232C] text-white'
-                      : 'bg-[#F4F6FA] text-[#141937] hover:bg-[#141937] hover:text-white'
-                  }`}
+                  className={`px-4 py-2 text-xs font-heading font-bold uppercase tracking-[0.14em] transition-colors cursor-pointer ${active
+                    ? 'bg-[#C8232C] text-white'
+                    : 'bg-[#F4F6FA] text-[#141937] hover:bg-[#141937] hover:text-white'
+                    }`}
                 >
                   {category}
                 </button>
@@ -479,9 +463,8 @@ export const HomePage: React.FC = () => {
               return (
                 <article
                   key={project.id}
-                  className={`group flex flex-col border border-[#141937]/12 bg-[#F4F6FA] overflow-hidden ${
-                    isWide ? 'lg:col-span-6' : 'lg:col-span-4'
-                  }`}
+                  className={`group flex flex-col border border-[#141937]/12 bg-[#F4F6FA] overflow-hidden ${isWide ? 'lg:col-span-6' : 'lg:col-span-4'
+                    }`}
                 >
                   <Link
                     to={`/projects/${project.slug}`}
@@ -490,20 +473,18 @@ export const HomePage: React.FC = () => {
                     <img
                       src={project.image}
                       alt={project.title}
-                      className={`w-full object-cover transition-transform duration-500 group-hover:scale-105 ${
-                        isWide ? 'aspect-[16/10]' : 'aspect-[4/3]'
-                      }`}
+                      className={`w-full object-cover transition-transform duration-500 group-hover:scale-105 ${isWide ? 'aspect-[16/10]' : 'aspect-[4/3]'
+                        }`}
                     />
                     <div className="absolute top-4 left-4 flex flex-wrap gap-2">
                       <span className="bg-[#141937]/90 px-3 py-1 font-heading text-[10px] font-bold uppercase tracking-[0.16em] text-white">
                         {project.category}
                       </span>
                       <span
-                        className={`px-3 py-1 font-heading text-[10px] font-bold uppercase tracking-[0.16em] ${
-                          project.isSample
-                            ? 'bg-[#C8232C] text-white'
-                            : 'bg-white text-[#141937]'
-                        }`}
+                        className={`px-3 py-1 font-heading text-[10px] font-bold uppercase tracking-[0.16em] ${project.isSample
+                          ? 'bg-[#C8232C] text-white'
+                          : 'bg-white text-[#141937]'
+                          }`}
                       >
                         {project.isSample ? 'Sample Project' : project.status}
                       </span>
