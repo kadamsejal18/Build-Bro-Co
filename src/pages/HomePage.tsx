@@ -38,39 +38,43 @@ const WHY_ICONS: Record<string, React.ReactNode> = {
   building: <Building2 className="h-6 w-6 stroke-[1.5]" />,
 };
 
-const HERO_SLIDES = [
-  {
-    src: '/images/hero-construction.jpg',
-    alt: 'Large modern high-rise construction project and tower crane',
-  },
-  {
-    src: '/images/intro-site.jpg',
-    alt: 'Active construction site with civil engineering crane and site team',
-  },
-  {
-    src: '/images/service-civil.jpg',
-    alt: 'Precision structural RCC civil engineering works',
-  },
-  {
-    src: '/images/project-tower.jpg',
-    alt: 'High-rise tower restoration and exterior engineering',
-  },
-];
-
 export const HomePage: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState<'All Projects' | ProjectCategory>(
     'All Projects'
   );
-  const [heroSlide, setHeroSlide] = useState(0);
+  const [videoReady, setVideoReady] = useState(false);
+  const [videoError, setVideoError] = useState(false);
+  const [heroActive, setHeroActive] = useState(false);
+  const [reduceMotion] = useState(() => prefersReducedMotion());
   const mainRef = useRef<HTMLElement>(null);
+  const heroRef = useRef<HTMLElement>(null);
+  const rafRef = useRef<number | null>(null);
 
   useEffect(() => {
-    if (prefersReducedMotion()) return;
-    const timer = window.setInterval(() => {
-      setHeroSlide((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, 5500);
-    return () => window.clearInterval(timer);
+    return () => {
+      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+    };
   }, []);
+
+  const handleHeroPointerMove = (e: React.PointerEvent<HTMLElement>) => {
+    if (e.pointerType !== 'mouse' || reduceMotion || !heroRef.current) return;
+    const section = heroRef.current;
+    const rect = section.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+
+    if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+    rafRef.current = requestAnimationFrame(() => {
+      section.style.setProperty('--mx', `${x}px`);
+      section.style.setProperty('--my', `${y}px`);
+      if (!heroActive) setHeroActive(true);
+    });
+  };
+
+  const handleHeroPointerLeave = () => {
+    if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+    setHeroActive(false);
+  };
 
   useEffect(() => {
     if (!mainRef.current || prefersReducedMotion()) return;
@@ -142,25 +146,67 @@ export const HomePage: React.FC = () => {
 
   return (
     <main ref={mainRef}>
-      {/* SECTION 2 — HERO BANNER (noveldigital.pro editorial curve style) */}
-      <section className="relative min-h-[92svh] lg:min-h-[94svh] flex items-center bg-[#141937] overflow-hidden pt-28 pb-24 lg:pt-32 lg:pb-28">
-        {/* Background Crossfading Reel */}
+      {/* SECTION 2 — HERO BANNER (noveldigital.pro editorial curve style with video & cursor spotlight) */}
+      <section
+        ref={heroRef}
+        onPointerMove={handleHeroPointerMove}
+        onPointerLeave={handleHeroPointerLeave}
+        className="relative min-h-[92svh] lg:min-h-[94svh] flex items-center bg-[#141937] overflow-hidden pt-28 pb-24 lg:pt-32 lg:pb-28"
+      >
+        {/* Background Video with Poster Fallback */}
         <div className="absolute inset-0">
-          {HERO_SLIDES.map((slide, idx) => (
-            <img
-              key={slide.src}
-              src={slide.src}
-              alt={slide.alt}
-              className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-1000 ease-out ${
-                heroSlide === idx ? 'opacity-100 animate-hero-zoom' : 'opacity-0 pointer-events-none'
+          <img
+            src="/images/hero-construction.jpg"
+            alt="Large modern high-rise construction project and tower crane"
+            className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-700 ${
+              videoReady && !videoError && !reduceMotion ? 'opacity-0' : 'opacity-100 animate-hero-zoom'
+            }`}
+          />
+          {!reduceMotion && !videoError && (
+            <video
+              src="/videos/hero.mp4"
+              poster="/images/hero-construction.jpg"
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              aria-hidden="true"
+              onCanPlay={() => setVideoReady(true)}
+              onError={() => setVideoError(true)}
+              className={`h-full w-full object-cover object-center transition-opacity duration-700 ${
+                videoReady ? 'opacity-100' : 'opacity-0'
               }`}
             />
-          ))}
-          {/* Blueprint Navy atmospheric overlay */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#141937]/92 via-[#141937]/72 to-[#141937]/42" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#141937]/80 via-transparent to-[#141937]/45" />
-          {/* Crisp fine editorial grid overlay */}
-          <div className="absolute inset-0 arch-grid-hero pointer-events-none" />
+          )}
+
+          {/* Subtle permanent navy tint so text always stays legible */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#141937]/58 via-[#141937]/34 to-[#141937]/16" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#141937]/65 via-transparent to-[#141937]/30" />
+
+          {/* Upper mood scrim — fades smoothly on hover to reveal radial clear spotlight */}
+          <div
+            className={`absolute inset-0 bg-gradient-to-r from-[#141937]/72 via-[#141937]/62 to-[#141937]/42 transition-opacity duration-500 ease-out pointer-events-none ${
+              heroActive ? 'opacity-0' : 'opacity-100'
+            }`}
+          />
+          <div
+            className={`hero-cursor-fx hero-spotlight-mask absolute inset-0 bg-gradient-to-r from-[#141937]/72 via-[#141937]/62 to-[#141937]/42 transition-opacity duration-500 ease-out pointer-events-none ${
+              heroActive ? 'opacity-100' : 'opacity-0'
+            }`}
+          />
+
+          {/* Ambient cursor glow halo */}
+          <div
+            aria-hidden="true"
+            className={`hero-cursor-fx pointer-events-none absolute inset-0 transition-opacity duration-500 ease-out ${
+              heroActive ? 'opacity-100' : 'opacity-0'
+            }`}
+            style={{
+              background:
+                'radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), rgba(236, 93, 100, 0.14), rgba(255, 255, 255, 0.06) 45%, transparent 75%)',
+            }}
+          />
         </div>
 
         {/* Main Left-Aligned Editorial Hero Content */}
@@ -198,23 +244,6 @@ export const HomePage: React.FC = () => {
                 <ArrowUpRight className="h-4 w-4 text-[#EC5D64]" />
               </Link>
             </div>
-
-            {/* Minimal slide switcher ticks */}
-            <div className="hero-stagger mt-12 flex items-center gap-2.5" aria-label="Hero slides">
-              {HERO_SLIDES.map((slide, idx) => (
-                <button
-                  key={slide.src}
-                  type="button"
-                  onClick={() => setHeroSlide(idx)}
-                  aria-label={`Show slide ${idx + 1}: ${slide.alt}`}
-                  className={`h-[3px] rounded-full transition-all duration-300 cursor-pointer ${
-                    heroSlide === idx
-                      ? 'w-10 bg-[#EC5D64]'
-                      : 'w-5 bg-white/35 hover:bg-white/65'
-                  }`}
-                />
-              ))}
-            </div>
           </div>
         </div>
 
@@ -237,15 +266,6 @@ export const HomePage: React.FC = () => {
             fill="#F4F6FA"
           />
         </svg>
-
-        {/* Subtle bottom-center scroll cue */}
-        <a
-          href="#company-intro"
-          aria-label="Scroll to Company Introduction"
-          className="hidden md:flex absolute bottom-7 left-1/2 -translate-x-1/2 z-20 h-9 w-9 items-center justify-center rounded-md border border-white/25 bg-[#141937]/35 text-white/75 backdrop-blur-sm transition-colors hover:border-[#EC5D64] hover:text-white"
-        >
-          <span className="h-1.5 w-1.5 rounded-full bg-current" />
-        </a>
       </section>
 
       {/* SECTION 3 — COMPANY INTRODUCTION */}
