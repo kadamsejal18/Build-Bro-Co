@@ -87,7 +87,7 @@ export const ConstructionStorytelling: React.FC = () => {
   return (
     <section
       ref={sectionRef}
-      className="relative bg-[#17191C] py-20 lg:py-28 text-white overflow-hidden"
+      className="relative bg-[#141937] py-20 lg:py-28 text-white overflow-hidden"
     >
       <div className="arch-grid-dark absolute inset-0 pointer-events-none" />
 
@@ -109,7 +109,7 @@ export const ConstructionStorytelling: React.FC = () => {
             {/* Animated orange progress */}
             <div
               ref={progressBarRef}
-              className="absolute left-0 top-2 bottom-2 w-[2px] bg-[#F47721] origin-top"
+              className="absolute left-0 top-2 bottom-2 w-[2px] bg-[#C8232C] origin-top"
             />
 
             <div className="space-y-8">
@@ -122,12 +122,12 @@ export const ConstructionStorytelling: React.FC = () => {
                     onClick={() => setActiveIndex(idx)}
                     className={`story-stage-card w-full text-left transition-all duration-300 border p-6 ${
                       isActive
-                        ? 'border-[#F47721] bg-[#22252A] shadow-lg shadow-black/30'
-                        : 'border-white/10 bg-[#1B1D21]/70 hover:border-white/25'
+                        ? 'border-[#C8232C] bg-[#1E254D] shadow-lg shadow-black/30'
+                        : 'border-white/10 bg-[#181F40]/70 hover:border-white/25'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-4 mb-2">
-                      <span className="font-display text-xs font-bold uppercase tracking-[0.2em] text-[#F47721]">
+                      <span className="font-display text-xs font-bold uppercase tracking-[0.2em] text-[#EC5D64]">
                         STAGE {stage.step} — {stage.phase}
                       </span>
                       <span className="text-[11px] font-heading uppercase tracking-wider text-white/55">
@@ -148,7 +148,7 @@ export const ConstructionStorytelling: React.FC = () => {
 
           {/* Right: Sticky architectural image sequence */}
           <div className="lg:col-span-7 lg:sticky lg:top-28">
-            <div className="relative aspect-[16/11] w-full overflow-hidden border border-white/15 bg-[#22252A]">
+            <div className="relative aspect-[16/11] w-full overflow-hidden border border-white/15 bg-[#1E254D]">
               {STORY_STAGES.map((stage, idx) => (
                 <img
                   key={stage.step}
@@ -161,17 +161,17 @@ export const ConstructionStorytelling: React.FC = () => {
                   }`}
                 />
               ))}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#17191C]/85 via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#141937]/85 via-transparent to-transparent" />
               <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8 flex items-end justify-between gap-4">
                 <div>
-                  <span className="font-display text-xs font-bold uppercase tracking-[0.2em] text-[#F47721]">
+                  <span className="font-display text-xs font-bold uppercase tracking-[0.2em] text-[#EC5D64]">
                     STAGE {STORY_STAGES[activeIndex].step}
                   </span>
                   <p className="mt-1 font-heading text-xl sm:text-2xl font-black uppercase text-white">
                     {STORY_STAGES[activeIndex].title}
                   </p>
                 </div>
-                <span className="hidden sm:inline-block border border-white/25 bg-[#17191C]/80 px-3 py-1.5 text-[11px] font-heading font-bold uppercase tracking-[0.16em] text-white">
+                <span className="hidden sm:inline-block border border-white/25 bg-[#141937]/80 px-3 py-1.5 text-[11px] font-heading font-bold uppercase tracking-[0.16em] text-white">
                   {STORY_STAGES[activeIndex].metric}
                 </span>
               </div>

@@ -38,11 +38,39 @@ const WHY_ICONS: Record<string, React.ReactNode> = {
   building: <Building2 className="h-6 w-6 stroke-[1.5]" />,
 };
 
+const HERO_SLIDES = [
+  {
+    src: '/images/hero-construction.jpg',
+    alt: 'Large modern high-rise construction project and tower crane',
+  },
+  {
+    src: '/images/intro-site.jpg',
+    alt: 'Active construction site with civil engineering crane and site team',
+  },
+  {
+    src: '/images/service-civil.jpg',
+    alt: 'Precision structural RCC civil engineering works',
+  },
+  {
+    src: '/images/project-tower.jpg',
+    alt: 'High-rise tower restoration and exterior engineering',
+  },
+];
+
 export const HomePage: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState<'All Projects' | ProjectCategory>(
     'All Projects'
   );
+  const [heroSlide, setHeroSlide] = useState(0);
   const mainRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (prefersReducedMotion()) return;
+    const timer = window.setInterval(() => {
+      setHeroSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 5500);
+    return () => window.clearInterval(timer);
+  }, []);
 
   useEffect(() => {
     if (!mainRef.current || prefersReducedMotion()) return;
@@ -114,85 +142,127 @@ export const HomePage: React.FC = () => {
 
   return (
     <main ref={mainRef}>
-      {/* SECTION 2 — HERO BANNER */}
-      <section className="relative min-h-screen flex items-center bg-[#17191C] overflow-hidden pt-20">
+      {/* SECTION 2 — HERO BANNER (noveldigital.pro editorial curve style) */}
+      <section className="relative min-h-[92svh] lg:min-h-[94svh] flex items-center bg-[#141937] overflow-hidden pt-28 pb-24 lg:pt-32 lg:pb-28">
+        {/* Background Crossfading Reel */}
         <div className="absolute inset-0">
-          <img
-            src="/images/hero-construction.jpg"
-            alt="Large modern high-rise construction project and tower crane"
-            className="h-full w-full object-cover object-center animate-hero-zoom"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#17191C]/92 via-[#17191C]/78 to-[#17191C]/50" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#17191C] via-transparent to-[#17191C]/45" />
+          {HERO_SLIDES.map((slide, idx) => (
+            <img
+              key={slide.src}
+              src={slide.src}
+              alt={slide.alt}
+              className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-1000 ease-out ${
+                heroSlide === idx ? 'opacity-100 animate-hero-zoom' : 'opacity-0 pointer-events-none'
+              }`}
+            />
+          ))}
+          {/* Blueprint Navy atmospheric overlay */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#141937]/92 via-[#141937]/72 to-[#141937]/42" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#141937]/80 via-transparent to-[#141937]/45" />
+          {/* Crisp fine editorial grid overlay */}
+          <div className="absolute inset-0 arch-grid-hero pointer-events-none" />
         </div>
 
-        <div className="relative z-10 mx-auto max-w-7xl w-full px-5 sm:px-8 lg:px-10 py-20 lg:py-28">
-          <div className="max-w-4xl">
-            <div className="hero-stagger inline-flex items-center gap-3 mb-6">
-              <span className="h-[2px] w-9 bg-[#F47721]" />
-              <p className="font-heading text-xs sm:text-sm font-bold uppercase tracking-[0.26em] text-[#F47721]">
-                BUILDING THE FUTURE. ENGINEERING EXCELLENCE.
-              </p>
-            </div>
-
-            <h1 className="hero-stagger font-heading text-4xl sm:text-5xl md:text-6xl lg:text-[68px] font-black uppercase tracking-[-0.025em] leading-[1.03] text-white">
-              WE BUILD MORE THAN STRUCTURES.{' '}
-              <span className="text-[#F47721]">WE BUILD TRUST.</span>
+        {/* Main Left-Aligned Editorial Hero Content */}
+        <div className="relative z-20 mx-auto max-w-[1440px] w-full px-5 sm:px-8 lg:px-14 xl:px-16">
+          <div className="max-w-3xl">
+            <h1 className="hero-stagger font-heading text-[40px] sm:text-6xl lg:text-[72px] xl:text-[78px] font-semibold tracking-[-0.03em] leading-[1.04] text-white">
+              We build more
+              <span className="block italic font-medium text-[#EC5D64]">
+                than structures.
+              </span>
+              <span className="block">We build trust.</span>
             </h1>
 
-            <p className="hero-stagger mt-7 max-w-2xl text-base sm:text-lg lg:text-xl leading-relaxed text-white/80">
+            <p className="hero-stagger mt-7 max-w-lg text-base sm:text-[17px] leading-[1.65] text-white/82">
               From residential developments to commercial spaces and large-scale infrastructure,
               BUILD BRO CO. delivers construction solutions built around quality, precision and
               reliability.
             </p>
 
-            <div className="hero-stagger mt-10 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+            <div className="hero-stagger mt-9 flex flex-wrap items-center gap-4">
+              {/* Primary White Pill CTA (matches reference) */}
+              <Link
+                to="/services"
+                className="group inline-flex items-center gap-3 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-[#141937] shadow-lg shadow-black/20 transition-all duration-200 hover:bg-[#F4F6FA] hover:shadow-xl"
+              >
+                <span>Explore services</span>
+                <span className="flex h-2 w-2 rounded-full bg-[#C8232C] transition-transform duration-200 group-hover:scale-150" />
+              </Link>
+
               <Link
                 to="/projects"
-                className="inline-flex items-center justify-center gap-3 bg-[#F47721] px-8 py-4 text-xs sm:text-sm font-heading font-bold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#DC6412]"
+                className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/8 px-6 py-3.5 text-sm font-medium text-white backdrop-blur-sm transition-colors hover:border-white/70 hover:bg-white/15"
               >
-                EXPLORE OUR PROJECTS
-                <ArrowUpRight className="h-4 w-4" />
+                <span>Our projects</span>
+                <ArrowUpRight className="h-4 w-4 text-[#EC5D64]" />
               </Link>
-              <a
-                href="#quote-form"
-                className="inline-flex items-center justify-center gap-3 border border-white/35 bg-white/5 px-8 py-4 text-xs sm:text-sm font-heading font-bold uppercase tracking-[0.16em] text-white backdrop-blur-sm transition-colors hover:border-[#F47721] hover:bg-[#F47721]/10"
-              >
-                START YOUR PROJECT
-                <ArrowRight className="h-4 w-4" />
-              </a>
+            </div>
+
+            {/* Minimal slide switcher ticks */}
+            <div className="hero-stagger mt-12 flex items-center gap-2.5" aria-label="Hero slides">
+              {HERO_SLIDES.map((slide, idx) => (
+                <button
+                  key={slide.src}
+                  type="button"
+                  onClick={() => setHeroSlide(idx)}
+                  aria-label={`Show slide ${idx + 1}: ${slide.alt}`}
+                  className={`h-[3px] rounded-full transition-all duration-300 cursor-pointer ${
+                    heroSlide === idx
+                      ? 'w-10 bg-[#EC5D64]'
+                      : 'w-5 bg-white/35 hover:bg-white/65'
+                  }`}
+                />
+              ))}
             </div>
           </div>
         </div>
 
-        {/* Subtle Bottom Scroll Indicator */}
+        {/* Signature Sweeping Curved White Corner (flows seamlessly into #F4F6FA below) */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1440 460"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[170px] sm:h-[250px] lg:h-[340px] w-full"
+        >
+          {/* Outer soft blush-crimson & slate arc hugging the sweep */}
+          <path
+            d="M0 460 L920 460 C1210 460 1370 310 1440 15 L1440 460 Z"
+            fill="#F4DCE0"
+            fillOpacity="0.96"
+          />
+          {/* Inner porcelain white sweep connecting directly to Section 3 bg-[#F4F6FA] */}
+          <path
+            d="M0 460 L1055 460 C1285 460 1390 345 1440 120 L1440 460 Z"
+            fill="#F4F6FA"
+          />
+        </svg>
+
+        {/* Subtle bottom-center scroll cue */}
         <a
           href="#company-intro"
           aria-label="Scroll to Company Introduction"
-          className="hidden sm:flex absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex-col items-center gap-2 text-white/60 hover:text-[#F47721] transition-colors"
+          className="hidden md:flex absolute bottom-7 left-1/2 -translate-x-1/2 z-20 h-9 w-9 items-center justify-center rounded-md border border-white/25 bg-[#141937]/35 text-white/75 backdrop-blur-sm transition-colors hover:border-[#EC5D64] hover:text-white"
         >
-          <span className="font-heading text-[10px] font-bold uppercase tracking-[0.26em]">
-            Scroll
-          </span>
-          <span className="h-8 w-[1px] bg-gradient-to-b from-[#F47721] to-transparent" />
+          <span className="h-1.5 w-1.5 rounded-full bg-current" />
         </a>
       </section>
 
       {/* SECTION 3 — COMPANY INTRODUCTION */}
-      <section id="company-intro" className="bg-[#F5F5F2] py-20 lg:py-28">
+      <section id="company-intro" className="bg-[#F4F6FA] py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
             {/* Left Asymmetrical Large Photograph */}
             <div className="lg:col-span-7 relative">
-              <div className="relative overflow-hidden border border-[#17191C]/10 bg-[#17191C]">
+              <div className="relative overflow-hidden rounded-2xl border border-[#141937]/10 bg-[#141937] shadow-xl shadow-[#141937]/10">
                 <img
                   src="/images/intro-site.jpg"
                   alt="Active construction site with civil engineering crane and site team"
                   className="aspect-[16/11] w-full object-cover"
                 />
               </div>
-              <div className="mt-4 sm:mt-0 sm:absolute sm:-bottom-6 sm:right-6 bg-[#17191C] text-white px-6 py-5 border-l-4 border-[#F47721] shadow-xl">
-                <p className="font-heading text-[11px] font-bold uppercase tracking-[0.2em] text-[#F47721]">
+              <div className="mt-4 sm:mt-0 sm:absolute sm:-bottom-6 sm:right-6 rounded-xl bg-[#141937] text-white px-6 py-5 border-l-4 border-[#C8232C] shadow-xl">
+                <p className="font-heading text-[11px] font-bold uppercase tracking-[0.2em] text-[#EC5D64]">
                   BUILD BRO CO.
                 </p>
                 <p className="mt-1 font-display text-sm font-semibold text-white/90">
@@ -208,24 +278,24 @@ export const HomePage: React.FC = () => {
                 heading="BUILT ON EXPERIENCE. DRIVEN BY EXCELLENCE."
               />
 
-              <p className="text-base leading-relaxed text-[#46494E]">
+              <p className="text-base leading-relaxed text-[#41495E]">
                 BUILD BRO CO. is a full-service construction contractor committed to transforming
                 ideas into strong, functional and lasting structures. We bring together planning,
                 engineering, construction and finishing expertise to deliver projects with
                 attention to quality and detail.
               </p>
 
-              <ul className="space-y-3.5 border-t border-[#17191C]/12 pt-6">
+              <ul className="space-y-3.5 border-t border-[#141937]/12 pt-6">
                 {[
                   'Quality Without Compromise',
                   'Reliable Project Execution',
                   'End-to-End Construction Solutions',
                 ].map((highlight) => (
                   <li key={highlight} className="flex items-center gap-3.5">
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center bg-[#F47721] text-white">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center bg-[#C8232C] text-white">
                       <Check className="h-3.5 w-3.5 stroke-[2.5]" />
                     </span>
-                    <span className="font-heading text-sm font-bold uppercase tracking-[0.06em] text-[#17191C]">
+                    <span className="font-heading text-sm font-bold uppercase tracking-[0.06em] text-[#141937]">
                       {highlight}
                     </span>
                   </li>
@@ -235,7 +305,7 @@ export const HomePage: React.FC = () => {
               <div className="pt-2">
                 <Link
                   to="/about"
-                  className="inline-flex items-center gap-3 bg-[#17191C] px-7 py-4 text-xs font-heading font-bold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#F47721]"
+                  className="inline-flex items-center gap-3 bg-[#141937] px-7 py-4 text-xs font-heading font-bold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#C8232C]"
                 >
                   DISCOVER OUR COMPANY
                   <ArrowRight className="h-4 w-4" />
@@ -247,7 +317,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* SECTION 4 — OUR SERVICES */}
-      <section className="bg-[#17191C] arch-grid-dark py-20 lg:py-28 text-white">
+      <section className="bg-[#141937] arch-grid-dark py-20 lg:py-28 text-white">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14">
             <SectionHeader
@@ -258,7 +328,7 @@ export const HomePage: React.FC = () => {
             />
             <Link
               to="/services"
-              className="inline-flex shrink-0 items-center gap-2.5 border border-white/25 px-6 py-3.5 text-xs font-heading font-bold uppercase tracking-[0.16em] text-white transition-colors hover:border-[#F47721] hover:text-[#F47721]"
+              className="inline-flex shrink-0 items-center gap-2.5 border border-white/25 px-6 py-3.5 text-xs font-heading font-bold uppercase tracking-[0.16em] text-white transition-colors hover:border-[#C8232C] hover:text-[#C8232C]"
             >
               ALL SERVICES
               <ArrowUpRight className="h-4 w-4" />
@@ -270,18 +340,18 @@ export const HomePage: React.FC = () => {
               <Link
                 key={service.id}
                 to={`/services#${service.slug}`}
-                className="group relative flex min-h-[340px] flex-col justify-end overflow-hidden bg-[#17191C] p-7"
+                className="group relative flex min-h-[340px] flex-col justify-end overflow-hidden bg-[#141937] p-7"
               >
                 <img
                   src={service.image}
                   alt={service.title}
                   className="absolute inset-0 h-full w-full object-cover opacity-40 transition-transform duration-500 group-hover:scale-105 group-hover:opacity-50"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#17191C] via-[#17191C]/80 to-[#17191C]/25" />
-                <div className="absolute top-0 left-0 h-[3px] w-0 bg-[#F47721] transition-all duration-300 group-hover:w-full" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#141937] via-[#141937]/80 to-[#141937]/25" />
+                <div className="absolute top-0 left-0 h-[3px] w-0 bg-[#C8232C] transition-all duration-300 group-hover:w-full" />
 
                 <div className="relative z-10 space-y-3">
-                  <span className="font-display text-xs font-bold tracking-[0.2em] text-[#F47721]">
+                  <span className="font-display text-xs font-bold tracking-[0.2em] text-[#EC5D64]">
                     {service.number}
                   </span>
                   <h3 className="font-heading text-lg font-extrabold uppercase tracking-[0.02em] leading-snug text-white">
@@ -290,7 +360,7 @@ export const HomePage: React.FC = () => {
                   <p className="text-sm leading-relaxed text-white/75">
                     {service.shortDescription}
                   </p>
-                  <div className="pt-2 inline-flex items-center gap-2 font-heading text-[11px] font-bold uppercase tracking-[0.16em] text-white/90 transition-colors group-hover:text-[#F47721]">
+                  <div className="pt-2 inline-flex items-center gap-2 font-heading text-[11px] font-bold uppercase tracking-[0.16em] text-white/90 transition-colors group-hover:text-[#EC5D64]">
                     <span>Explore Service</span>
                     <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
                   </div>
@@ -302,7 +372,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* SECTION 5 — WHY CHOOSE BUILD BRO CO. */}
-      <section className="bg-[#E6E6E0] py-20 lg:py-28">
+      <section className="bg-[#E8ECF4] py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="mb-14">
             <SectionHeader
@@ -316,20 +386,20 @@ export const HomePage: React.FC = () => {
             {WHY_CHOOSE_ITEMS.map((item, idx) => (
               <div
                 key={item.title}
-                className="group bg-[#F5F5F2] border border-[#17191C]/12 p-8 transition-colors hover:border-[#F47721]"
+                className="group bg-[#F4F6FA] border border-[#141937]/12 p-8 transition-colors hover:border-[#C8232C]"
               >
                 <div className="flex items-center justify-between mb-6">
-                  <div className="flex h-12 w-12 items-center justify-center border border-[#17191C]/15 bg-white text-[#17191C] transition-colors group-hover:border-[#F47721] group-hover:text-[#F47721]">
+                  <div className="flex h-12 w-12 items-center justify-center border border-[#141937]/15 bg-white text-[#141937] transition-colors group-hover:border-[#C8232C] group-hover:text-[#C8232C]">
                     {WHY_ICONS[item.icon]}
                   </div>
-                  <span className="font-display text-xs font-bold tracking-[0.18em] text-[#74777B]">
+                  <span className="font-display text-xs font-bold tracking-[0.18em] text-[#626B80]">
                     0{idx + 1}
                   </span>
                 </div>
-                <h3 className="font-heading text-base font-extrabold uppercase tracking-[0.04em] text-[#17191C]">
+                <h3 className="font-heading text-base font-extrabold uppercase tracking-[0.04em] text-[#141937]">
                   {item.title}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-[#55585C]">{item.description}</p>
+                <p className="mt-3 text-sm leading-relaxed text-[#4A5164]">{item.description}</p>
               </div>
             ))}
           </div>
@@ -347,7 +417,7 @@ export const HomePage: React.FC = () => {
             />
             <Link
               to="/projects"
-              className="inline-flex shrink-0 items-center gap-2.5 bg-[#17191C] px-7 py-4 text-xs font-heading font-bold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#F47721]"
+              className="inline-flex shrink-0 items-center gap-2.5 bg-[#141937] px-7 py-4 text-xs font-heading font-bold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#C8232C]"
             >
               VIEW ALL PROJECTS
               <ArrowRight className="h-4 w-4" />
@@ -356,7 +426,7 @@ export const HomePage: React.FC = () => {
 
           {/* Category Filter Bar */}
           <div
-            className="flex flex-wrap gap-2 border-y border-[#17191C]/12 py-4 mb-10"
+            className="flex flex-wrap gap-2 border-y border-[#141937]/12 py-4 mb-10"
             role="tablist"
             aria-label="Project categories"
           >
@@ -371,8 +441,8 @@ export const HomePage: React.FC = () => {
                   onClick={() => setActiveCategory(category)}
                   className={`px-4 py-2 text-xs font-heading font-bold uppercase tracking-[0.14em] transition-colors cursor-pointer ${
                     active
-                      ? 'bg-[#F47721] text-white'
-                      : 'bg-[#F5F5F2] text-[#17191C] hover:bg-[#17191C] hover:text-white'
+                      ? 'bg-[#C8232C] text-white'
+                      : 'bg-[#F4F6FA] text-[#141937] hover:bg-[#141937] hover:text-white'
                   }`}
                 >
                   {category}
@@ -389,13 +459,13 @@ export const HomePage: React.FC = () => {
               return (
                 <article
                   key={project.id}
-                  className={`group flex flex-col border border-[#17191C]/12 bg-[#F5F5F2] overflow-hidden ${
+                  className={`group flex flex-col border border-[#141937]/12 bg-[#F4F6FA] overflow-hidden ${
                     isWide ? 'lg:col-span-6' : 'lg:col-span-4'
                   }`}
                 >
                   <Link
                     to={`/projects/${project.slug}`}
-                    className="relative overflow-hidden bg-[#17191C] block"
+                    className="relative overflow-hidden bg-[#141937] block"
                   >
                     <img
                       src={project.image}
@@ -405,14 +475,14 @@ export const HomePage: React.FC = () => {
                       }`}
                     />
                     <div className="absolute top-4 left-4 flex flex-wrap gap-2">
-                      <span className="bg-[#17191C]/90 px-3 py-1 font-heading text-[10px] font-bold uppercase tracking-[0.16em] text-white">
+                      <span className="bg-[#141937]/90 px-3 py-1 font-heading text-[10px] font-bold uppercase tracking-[0.16em] text-white">
                         {project.category}
                       </span>
                       <span
                         className={`px-3 py-1 font-heading text-[10px] font-bold uppercase tracking-[0.16em] ${
                           project.isSample
-                            ? 'bg-[#F47721] text-white'
-                            : 'bg-white text-[#17191C]'
+                            ? 'bg-[#C8232C] text-white'
+                            : 'bg-white text-[#141937]'
                         }`}
                       >
                         {project.isSample ? 'Sample Project' : project.status}
@@ -422,22 +492,22 @@ export const HomePage: React.FC = () => {
 
                   <div className="flex flex-1 flex-col justify-between p-7">
                     <div>
-                      <div className="flex items-center gap-1.5 text-xs font-medium text-[#74777B] mb-2">
-                        <MapPin className="h-3.5 w-3.5 text-[#F47721]" />
+                      <div className="flex items-center gap-1.5 text-xs font-medium text-[#626B80] mb-2">
+                        <MapPin className="h-3.5 w-3.5 text-[#C8232C]" />
                         <span>{project.location}</span>
                       </div>
-                      <h3 className="font-heading text-lg font-extrabold uppercase tracking-[0.02em] text-[#17191C] group-hover:text-[#F47721] transition-colors">
+                      <h3 className="font-heading text-lg font-extrabold uppercase tracking-[0.02em] text-[#141937] group-hover:text-[#C8232C] transition-colors">
                         <Link to={`/projects/${project.slug}`}>{project.title}</Link>
                       </h3>
-                      <p className="mt-2.5 text-sm leading-relaxed text-[#55585C]">
+                      <p className="mt-2.5 text-sm leading-relaxed text-[#4A5164]">
                         {project.shortDescription}
                       </p>
                     </div>
 
-                    <div className="mt-6 pt-4 border-t border-[#17191C]/10">
+                    <div className="mt-6 pt-4 border-t border-[#141937]/10">
                       <Link
                         to={`/projects/${project.slug}`}
-                        className="inline-flex items-center gap-2 font-heading text-xs font-bold uppercase tracking-[0.16em] text-[#17191C] transition-colors hover:text-[#F47721]"
+                        className="inline-flex items-center gap-2 font-heading text-xs font-bold uppercase tracking-[0.16em] text-[#141937] transition-colors hover:text-[#C8232C]"
                       >
                         View Project Details
                         <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
@@ -455,7 +525,7 @@ export const HomePage: React.FC = () => {
       <ConstructionStorytelling />
 
       {/* SECTION 7 — OUR CONSTRUCTION PROCESS */}
-      <section className="bg-[#17191C] py-20 lg:py-28 text-white">
+      <section className="bg-[#141937] py-20 lg:py-28 text-white">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-16">
             <SectionHeader
@@ -466,7 +536,7 @@ export const HomePage: React.FC = () => {
             />
             <Link
               to="/process"
-              className="inline-flex shrink-0 items-center gap-2 font-heading text-xs font-bold uppercase tracking-[0.16em] text-[#F47721] hover:text-white transition-colors"
+              className="inline-flex shrink-0 items-center gap-2 font-heading text-xs font-bold uppercase tracking-[0.16em] text-[#EC5D64] hover:text-white transition-colors"
             >
               DETAILED WORKFLOW
               <ArrowRight className="h-4 w-4" />
@@ -478,7 +548,7 @@ export const HomePage: React.FC = () => {
               <div key={item.step} className="relative flex flex-col">
                 {/* Connecting horizontal hairline on desktop */}
                 <div className="flex items-center mb-6">
-                  <span className="font-display text-3xl font-bold text-[#F47721] leading-none">
+                  <span className="font-display text-3xl font-bold text-[#EC5D64] leading-none">
                     {item.step}
                   </span>
                   {index < PROCESS_STEPS.length - 1 && (
@@ -498,18 +568,18 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* SECTION 8 — BRAND STATEMENT */}
-      <section className="relative bg-[#17191C] py-28 lg:py-36 overflow-hidden">
+      <section className="relative bg-[#141937] py-28 lg:py-36 overflow-hidden">
         <div className="absolute inset-0">
           <img
             src="/images/brand-statement.jpg"
             alt="Architectural concrete structure and geometric facade"
             className="h-full w-full object-cover opacity-35"
           />
-          <div className="absolute inset-0 bg-[#17191C]/72" />
+          <div className="absolute inset-0 bg-[#141937]/72" />
         </div>
 
         <div className="relative z-10 mx-auto max-w-5xl px-5 sm:px-8 text-center">
-          <div className="mx-auto mb-8 h-1 w-16 bg-[#F47721]" />
+          <div className="mx-auto mb-8 h-1 w-16 bg-[#C8232C]" />
           <h2 className="font-heading text-3xl sm:text-5xl lg:text-6xl font-black uppercase tracking-[-0.02em] leading-[1.08] text-white">
             STRONG FOUNDATIONS. SMART ENGINEERING. LASTING RESULTS.
           </h2>
@@ -520,22 +590,22 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* SECTION 9 — COMPANY HIGHLIGHTS */}
-      <section className="bg-[#F5F5F2] border-b border-[#17191C]/12 py-16 lg:py-20">
+      <section className="bg-[#F4F6FA] border-b border-[#141937]/12 py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <div className="grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#17191C]/12 border border-[#17191C]/12 bg-white">
+          <div className="grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#141937]/12 border border-[#141937]/12 bg-white">
             {COMPANY_METRICS.map((metric) => (
               <div key={metric.label} className="gsap-reveal p-8 sm:p-10 text-left">
                 <p
-                  className="stat-counter font-display text-4xl sm:text-5xl font-bold tracking-tight text-[#17191C]"
+                  className="stat-counter font-display text-4xl sm:text-5xl font-bold tracking-tight text-[#141937]"
                   data-value={metric.value}
                 >
                   {metric.value}
                 </p>
-                <div className="mt-3 h-[2px] w-8 bg-[#F47721]" />
-                <p className="mt-3 font-heading text-xs sm:text-sm font-extrabold uppercase tracking-[0.1em] text-[#17191C]">
+                <div className="mt-3 h-[2px] w-8 bg-[#C8232C]" />
+                <p className="mt-3 font-heading text-xs sm:text-sm font-extrabold uppercase tracking-[0.1em] text-[#141937]">
                   {metric.label}
                 </p>
-                <p className="mt-1 text-xs text-[#74777B]">{metric.note}</p>
+                <p className="mt-1 text-xs text-[#626B80]">{metric.note}</p>
               </div>
             ))}
           </div>
@@ -550,7 +620,7 @@ export const HomePage: React.FC = () => {
               eyebrow="CLIENT PERSPECTIVE"
               heading="WHAT OUR CLIENTS SAY"
             />
-            <span className="inline-block border border-[#17191C]/20 bg-[#F5F5F2] px-3.5 py-1.5 font-heading text-[10px] font-bold uppercase tracking-[0.18em] text-[#74777B]">
+            <span className="inline-block border border-[#141937]/20 bg-[#F4F6FA] px-3.5 py-1.5 font-heading text-[10px] font-bold uppercase tracking-[0.18em] text-[#626B80]">
               Sample Content — Replace With Verified Feedback
             </span>
           </div>
@@ -559,27 +629,27 @@ export const HomePage: React.FC = () => {
             {TESTIMONIALS.map((item) => (
               <blockquote
                 key={item.id}
-                className="flex flex-col justify-between border border-[#17191C]/12 bg-[#F5F5F2] p-8"
+                className="flex flex-col justify-between border border-[#141937]/12 bg-[#F4F6FA] p-8"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-5">
-                    <span className="font-heading text-[10px] font-bold uppercase tracking-[0.16em] text-[#F47721]">
+                    <span className="font-heading text-[10px] font-bold uppercase tracking-[0.16em] text-[#C8232C]">
                       {item.projectType}
                     </span>
                     {item.isSample && (
-                      <span className="border border-[#17191C]/15 px-2 py-0.5 text-[10px] font-heading font-semibold uppercase tracking-[0.12em] text-[#74777B]">
+                      <span className="border border-[#141937]/15 px-2 py-0.5 text-[10px] font-heading font-semibold uppercase tracking-[0.12em] text-[#626B80]">
                         Sample
                       </span>
                     )}
                   </div>
-                  <p className="text-base leading-relaxed text-[#17191C]">{item.quote}</p>
+                  <p className="text-base leading-relaxed text-[#141937]">{item.quote}</p>
                 </div>
 
-                <footer className="mt-8 pt-5 border-t border-[#17191C]/12">
-                  <p className="font-heading text-xs font-extrabold uppercase tracking-[0.08em] text-[#17191C]">
+                <footer className="mt-8 pt-5 border-t border-[#141937]/12">
+                  <p className="font-heading text-xs font-extrabold uppercase tracking-[0.08em] text-[#141937]">
                     {item.clientName}
                   </p>
-                  <p className="mt-1 text-xs text-[#74777B]">{item.roleOrOrg}</p>
+                  <p className="mt-1 text-xs text-[#626B80]">{item.roleOrOrg}</p>
                 </footer>
               </blockquote>
             ))}

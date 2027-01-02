@@ -1,13 +1,14 @@
 @import "tailwindcss";
 
 @theme {
-  --color-charcoal: #17191C;
-  --color-charcoal-light: #22252A;
-  --color-concrete: #74777B;
-  --color-concrete-light: #E6E6E0;
-  --color-offwhite: #F5F5F2;
-  --color-orange: #F47721;
-  --color-orange-hover: #DC6412;
+  --color-navy: #141937;
+  --color-navy-light: #1E254D;
+  --color-slate: #626B80;
+  --color-porcelain-deep: #E8ECF4;
+  --color-porcelain: #F4F6FA;
+  --color-crimson: #C8232C;
+  --color-crimson-hover: #A61B23;
+  --color-crimson-light: #EC5D64;
 
   --font-heading: "Montserrat", "Space Grotesk", system-ui, sans-serif;
   --font-display: "Space Grotesk", "Montserrat", system-ui, sans-serif;
@@ -17,8 +18,8 @@
 @layer base {
   html {
     font-family: var(--font-body);
-    background-color: #F5F5F2;
-    color: #17191C;
+    background-color: #F4F6FA;
+    color: #141937;
     scroll-behavior: smooth;
   }
 
@@ -39,10 +40,17 @@
   background-size: 64px 64px;
 }
 
+.arch-grid-hero {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+  background-size: 96px 96px;
+}
+
 .arch-grid-light {
   background-image:
-    linear-gradient(to right, rgba(23, 25, 28, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(23, 25, 28, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(20, 25, 55, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 25, 55, 0.05) 1px, transparent 1px);
   background-size: 64px 64px;
 }
 

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { Menu, X, ArrowRight } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 
 const NAV_ITEMS = [
@@ -8,7 +8,7 @@ const NAV_ITEMS = [
   { label: 'About', to: '/about' },
   { label: 'Services', to: '/services' },
   { label: 'Projects', to: '/projects' },
-  { label: 'Our Process', to: '/process' },
+  { label: 'Process', to: '/process' },
   { label: 'Contact', to: '/contact' },
 ];
 
@@ -32,25 +32,40 @@ export const Navbar: React.FC = () => {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 bg-white border-b border-[#17191C]/10 transition-shadow duration-300 ${
-        scrolled ? 'shadow-md shadow-black/10' : 'shadow-sm shadow-black/5'
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        scrolled ? 'lg:pt-2' : 'lg:pt-4'
       }`}
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-        <div className="flex h-20 items-center justify-between gap-6">
-          <Link to="/" aria-label="BUILD BRO CO. Home" className="shrink-0">
+      {/* Desktop Floating Split-Bar Navbar (noveldigital.pro style) */}
+      <div className="mx-auto max-w-[1440px] lg:px-6 xl:px-10">
+        <div
+          className={`flex h-20 lg:h-[68px] items-center justify-between bg-white border-b lg:border border-[#141937]/10 lg:rounded-xl overflow-hidden transition-shadow duration-300 ${
+            scrolled
+              ? 'shadow-[0_14px_38px_rgba(20,25,55,0.16)]'
+              : 'shadow-[0_10px_30px_rgba(20,25,55,0.12)]'
+          }`}
+        >
+          {/* Left: Pure White Logo Container */}
+          <Link
+            to="/"
+            aria-label="BUILD BRO CO. Home"
+            className="flex h-full shrink-0 items-center bg-white px-5 sm:px-6 lg:border-r lg:border-[#141937]/10"
+          >
             <BrandLogo variant="dark" />
           </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-7" aria-label="Main Navigation">
+          {/* Center: Clean Horizontal Nav Links */}
+          <nav
+            className="hidden lg:flex flex-1 items-center justify-center gap-6 xl:gap-8 px-6"
+            aria-label="Main Navigation"
+          >
             {NAV_ITEMS.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
                 className={({ isActive }) =>
-                  `group relative py-2 text-xs font-heading font-bold uppercase tracking-[0.14em] transition-colors ${
-                    isActive ? 'text-[#F47721]' : 'text-[#17191C]/80 hover:text-[#17191C]'
+                  `group relative py-2 text-[11px] font-heading font-bold uppercase tracking-[0.14em] transition-colors whitespace-nowrap ${
+                    isActive ? 'text-[#C8232C]' : 'text-[#141937]/80 hover:text-[#141937]'
                   }`
                 }
               >
@@ -58,7 +73,7 @@ export const Navbar: React.FC = () => {
                   <>
                     {item.label}
                     <span
-                      className={`absolute bottom-0 left-0 h-[2px] bg-[#F47721] transition-all duration-300 ease-out ${
+                      className={`absolute bottom-0 left-0 h-[2px] bg-[#C8232C] transition-all duration-300 ease-out ${
                         isActive ? 'w-full' : 'w-0 group-hover:w-full'
                       }`}
                     />
@@ -66,21 +81,22 @@ export const Navbar: React.FC = () => {
                 )}
               </NavLink>
             ))}
-
-            <Link
-              to="/contact#quote-form"
-              className="ml-2 inline-flex items-center gap-2 bg-[#F47721] px-5 py-3 text-xs font-heading font-bold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#DC6412]"
-            >
-              GET A QUOTE
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </Link>
           </nav>
+
+          {/* Right: Flush Full-Height Crimson CTA Block */}
+          <Link
+            to="/contact#quote-form"
+            className="hidden lg:inline-flex h-full shrink-0 items-center gap-2.5 bg-[#C8232C] px-7 xl:px-8 text-xs font-heading font-bold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#A61B23] group"
+          >
+            <span>GET A QUOTE</span>
+            <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+          </Link>
 
           {/* Mobile Menu Button */}
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex lg:hidden items-center justify-center border border-[#17191C]/20 p-2.5 text-[#17191C] hover:border-[#F47721] hover:text-[#F47721] transition-colors"
+            className="mr-4 inline-flex lg:hidden items-center justify-center rounded-lg border border-[#141937]/20 p-2.5 text-[#141937] hover:border-[#C8232C] hover:text-[#C8232C] transition-colors"
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileOpen}
           >
@@ -91,15 +107,15 @@ export const Navbar: React.FC = () => {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden bg-white border-t border-[#17191C]/10 px-5 sm:px-8 pb-8 pt-4 shadow-lg shadow-black/10">
-          <nav className="flex flex-col divide-y divide-[#17191C]/10" aria-label="Mobile Navigation">
+        <div className="lg:hidden bg-white border-t border-[#141937]/10 px-5 sm:px-8 pb-8 pt-4 shadow-xl shadow-[#141937]/15">
+          <nav className="flex flex-col divide-y divide-[#141937]/10" aria-label="Mobile Navigation">
             {NAV_ITEMS.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
                 className={({ isActive }) =>
                   `py-4 text-sm font-heading font-bold uppercase tracking-[0.14em] transition-colors ${
-                    isActive ? 'text-[#F47721]' : 'text-[#17191C]/90 hover:text-[#F47721]'
+                    isActive ? 'text-[#C8232C]' : 'text-[#141937]/90 hover:text-[#C8232C]'
                   }`
                 }
               >
@@ -110,10 +126,10 @@ export const Navbar: React.FC = () => {
           <div className="mt-6">
             <Link
               to="/contact#quote-form"
-              className="flex w-full items-center justify-center gap-2 bg-[#F47721] px-6 py-4 text-xs font-heading font-bold uppercase tracking-[0.16em] text-white hover:bg-[#DC6412] transition-colors"
+              className="flex w-full items-center justify-center gap-2 rounded-full bg-[#C8232C] px-6 py-4 text-xs font-heading font-bold uppercase tracking-[0.16em] text-white hover:bg-[#A61B23] transition-colors"
             >
               GET A QUOTE
-              <ArrowUpRight className="h-4 w-4" />
+              <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </div>

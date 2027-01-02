@@ -35,7 +35,7 @@ export const ProcessPage: React.FC = () => {
       />
 
       {/* Detailed 6-Step Execution Workflow */}
-      <section className="bg-[#F5F5F2] py-20 lg:py-28">
+      <section className="bg-[#F4F6FA] py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="mb-14">
             <SectionHeader
@@ -49,10 +49,10 @@ export const ProcessPage: React.FC = () => {
             {PROCESS_STEPS.map((step) => (
               <div
                 key={step.step}
-                className="grid grid-cols-1 lg:grid-cols-12 border border-[#17191C]/12 bg-white"
+                className="grid grid-cols-1 lg:grid-cols-12 border border-[#141937]/12 bg-white"
               >
-                <div className="lg:col-span-3 bg-[#17191C] text-white p-8 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/10">
-                  <span className="font-display text-4xl font-bold text-[#F47721]">
+                <div className="lg:col-span-3 bg-[#141937] text-white p-8 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/10">
+                  <span className="font-display text-4xl font-bold text-[#EC5D64]">
                     {step.step}
                   </span>
                   <h2 className="mt-4 font-heading text-lg font-extrabold uppercase tracking-[0.04em]">
@@ -61,20 +61,20 @@ export const ProcessPage: React.FC = () => {
                 </div>
 
                 <div className="lg:col-span-6 p-8 flex flex-col justify-center">
-                  <p className="font-heading text-xs font-bold uppercase tracking-[0.14em] text-[#74777B] mb-2">
+                  <p className="font-heading text-xs font-bold uppercase tracking-[0.14em] text-[#626B80] mb-2">
                     Phase Objective
                   </p>
-                  <p className="text-base leading-relaxed text-[#17191C]">{step.detailedDesc}</p>
+                  <p className="text-base leading-relaxed text-[#141937]">{step.detailedDesc}</p>
                 </div>
 
-                <div className="lg:col-span-3 bg-[#F5F5F2] p-8 border-t lg:border-t-0 lg:border-l border-[#17191C]/10">
-                  <p className="font-heading text-xs font-bold uppercase tracking-[0.14em] text-[#F47721] mb-3">
+                <div className="lg:col-span-3 bg-[#F4F6FA] p-8 border-t lg:border-t-0 lg:border-l border-[#141937]/10">
+                  <p className="font-heading text-xs font-bold uppercase tracking-[0.14em] text-[#C8232C] mb-3">
                     Deliverables
                   </p>
                   <ul className="space-y-2.5">
                     {step.deliverables.map((d) => (
-                      <li key={d} className="flex items-start gap-2 text-sm text-[#46494E]">
-                        <Check className="h-4 w-4 text-[#F47721] shrink-0 mt-0.5" />
+                      <li key={d} className="flex items-start gap-2 text-sm text-[#41495E]">
+                        <Check className="h-4 w-4 text-[#C8232C] shrink-0 mt-0.5" />
                         <span>{d}</span>
                       </li>
                     ))}
@@ -87,7 +87,7 @@ export const ProcessPage: React.FC = () => {
       </section>
 
       {/* Quality & Safety Approach */}
-      <section className="bg-[#17191C] py-20 lg:py-28 text-white">
+      <section className="bg-[#141937] py-20 lg:py-28 text-white">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <SectionHeader
             theme="dark"
@@ -102,9 +102,9 @@ export const ProcessPage: React.FC = () => {
               return (
                 <div
                   key={item.title}
-                  className="border border-white/12 bg-[#22252A] p-8 space-y-4"
+                  className="border border-white/12 bg-[#1E254D] p-8 space-y-4"
                 >
-                  <div className="flex h-12 w-12 items-center justify-center bg-[#F47721]/15 text-[#F47721]">
+                  <div className="flex h-12 w-12 items-center justify-center bg-[#C8232C]/20 text-[#EC5D64]">
                     <Icon className="h-6 w-6" />
                   </div>
                   <h3 className="font-heading text-lg font-extrabold uppercase tracking-tight">
@@ -118,7 +118,7 @@ export const ProcessPage: React.FC = () => {
 
           <div className="mt-14 border border-white/15 bg-white/5 p-8 sm:p-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
             <div>
-              <p className="font-heading text-xs font-bold uppercase tracking-[0.18em] text-[#F47721]">
+              <p className="font-heading text-xs font-bold uppercase tracking-[0.18em] text-[#EC5D64]">
                 BEGIN PHASE 01
               </p>
               <h3 className="mt-1 font-heading text-2xl font-extrabold uppercase">
@@ -127,7 +127,7 @@ export const ProcessPage: React.FC = () => {
             </div>
             <Link
               to="/contact#quote-form"
-              className="inline-flex shrink-0 items-center gap-2.5 bg-[#F47721] px-7 py-4 text-xs font-heading font-bold uppercase tracking-[0.16em] text-white hover:bg-[#DC6412] transition-colors"
+              className="inline-flex shrink-0 items-center gap-2.5 bg-[#C8232C] px-7 py-4 text-xs font-heading font-bold uppercase tracking-[0.16em] text-white hover:bg-[#A61B23] transition-colors"
             >
               REQUEST A QUOTE
               <ArrowRight className="h-4 w-4" />

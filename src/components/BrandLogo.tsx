@@ -10,13 +10,14 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
   variant = 'light',
   compact = false,
 }) => {
-  const textColor = variant === 'light' ? 'text-white' : 'text-[#17191C]';
-  const subColor = variant === 'light' ? 'text-white/65' : 'text-[#74777B]';
+  const textColor = variant === 'light' ? 'text-white' : 'text-[#141937]';
+  const subColor = variant === 'light' ? 'text-white/65' : 'text-[#626B80]';
+  const accentColor = variant === 'light' ? 'text-[#EC5D64]' : 'text-[#C8232C]';
 
   return (
     <div className="inline-flex items-center gap-3 select-none">
       {/* Brand Logo Image */}
-      <div className="relative flex h-10 w-10 shrink-0 items-center justify-center bg-white p-1">
+      <div className="relative flex h-11 w-11 shrink-0 items-center justify-center bg-white p-0.5">
         <img
           src="/images/image.png"
           alt="Build Bro Co. logo"
@@ -29,7 +30,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
         <span
           className={`font-heading text-lg md:text-xl font-black tracking-[0.08em] uppercase ${textColor}`}
         >
-          BUILD BRO <span className="text-[#F47721]">CO.</span>
+          BUILD BRO <span className={accentColor}>CO.</span>
         </span>
 
         {!compact && (

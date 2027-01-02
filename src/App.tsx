@@ -16,7 +16,7 @@ export const App: React.FC = () => {
   return (
     <BrowserRouter>
       <ScrollToTop />
-      <div className="flex min-h-screen flex-col bg-[#F5F5F2] text-[#17191C]">
+      <div className="flex min-h-screen flex-col bg-[#F4F6FA] text-[#141937]">
         <Navbar />
         <PageTransition>
           <Routes>
